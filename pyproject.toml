@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watermark-remover"
+version = "0.1.0"
+description = "用 OpenCV（可选 LaMa）擦掉图片上的文字水印，带命令行和图形界面"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "w" }]
+keywords = ["watermark", "inpainting", "opencv", "image-processing", "cli", "tkinter"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "numpy>=1.23",
+    "opencv-python-headless>=4.8",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+lama = ["onnxruntime>=1.16"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+wm-remove = "wmremover.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-name/watermark-remover"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
